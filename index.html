@@ -11,38 +11,78 @@
       <div>
         <p class="eyebrow">Local playground</p>
         <h1>Codebin</h1>
-        <p class="tagline">Write HTML, CSS, and JavaScript, save it in your browser, and preview it instantly.</p>
+        <p class="tagline">Create local repositories, add files to them, and preview web projects instantly.</p>
       </div>
       <div class="actions">
-        <button id="saveButton" type="button">Save</button>
-        <button id="resetButton" class="secondary" type="button">Reset demo</button>
+        <button id="newRepoButton" type="button">New repository</button>
+        <button id="newFileButton" type="button" class="secondary">Add file</button>
       </div>
     </header>
 
     <main class="workspace">
-      <section class="editor-panel" aria-label="Code editors">
-        <label>
-          <span>HTML</span>
-          <textarea id="htmlEditor" spellcheck="false" aria-label="HTML editor"></textarea>
-        </label>
-        <label>
-          <span>CSS</span>
-          <textarea id="cssEditor" spellcheck="false" aria-label="CSS editor"></textarea>
-        </label>
-        <label>
-          <span>JavaScript</span>
-          <textarea id="jsEditor" spellcheck="false" aria-label="JavaScript editor"></textarea>
-        </label>
+      <aside class="sidebar" aria-label="Repositories and files">
+        <section>
+          <div class="panel-title">
+            <h2>Repositories</h2>
+          </div>
+          <div id="repoList" class="list" role="listbox" aria-label="Repositories"></div>
+        </section>
+        <section>
+          <div class="panel-title">
+            <h2>Files</h2>
+            <p id="activeRepoName">No repository selected</p>
+          </div>
+          <div id="fileList" class="list" role="listbox" aria-label="Files"></div>
+        </section>
+      </aside>
+
+      <section class="editor-panel" aria-label="Code editor">
+        <div class="editor-toolbar">
+          <div>
+            <p class="eyebrow">Editing</p>
+            <h2 id="activeFileName">Select a file</h2>
+          </div>
+          <p id="status" role="status" aria-live="polite">Ready</p>
+        </div>
+        <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
       </section>
 
       <section class="preview-panel" aria-label="Preview">
         <div class="preview-toolbar">
           <h2>Preview</h2>
-          <p id="status" role="status" aria-live="polite">Loaded</p>
+          <p>HTML, CSS, and JS files are combined</p>
         </div>
         <iframe id="preview" title="Code preview" sandbox="allow-scripts"></iframe>
       </section>
     </main>
+
+    <dialog id="repoDialog">
+      <form method="dialog" id="repoForm">
+        <h2>Create repository</h2>
+        <label>
+          <span>Repository name</span>
+          <input id="repoNameInput" required maxlength="48" placeholder="my-web-project" />
+        </label>
+        <menu>
+          <button value="cancel" type="button" class="secondary dialog-cancel">Cancel</button>
+          <button value="default" type="submit">Create</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="fileDialog">
+      <form method="dialog" id="fileForm">
+        <h2>Add file</h2>
+        <label>
+          <span>File name</span>
+          <input id="fileNameInput" required maxlength="64" placeholder="index.html" />
+        </label>
+        <menu>
+          <button value="cancel" type="button" class="secondary dialog-cancel">Cancel</button>
+          <button value="default" type="submit">Add file</button>
+        </menu>
+      </form>
+    </dialog>
 
     <script src="app.js"></script>
   </body>

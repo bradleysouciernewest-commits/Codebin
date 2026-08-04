@@ -40,6 +40,11 @@ h1 {
   line-height: 0.9;
 }
 
+h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
 .tagline {
   max-width: 42rem;
   margin-bottom: 0;
@@ -72,11 +77,12 @@ button.secondary {
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(20rem, 1fr) minmax(20rem, 1fr);
+  grid-template-columns: minmax(14rem, 18rem) minmax(22rem, 1.2fr) minmax(22rem, 1fr);
   gap: 1rem;
   padding: 1rem clamp(1rem, 4vw, 3rem) 2rem;
 }
 
+.sidebar,
 .editor-panel,
 .preview-panel {
   min-height: 68vh;
@@ -87,29 +93,93 @@ button.secondary {
   overflow: hidden;
 }
 
-.editor-panel {
+.sidebar {
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
 }
 
-label {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 12rem;
+.sidebar section:first-child {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-label:last-child { border-bottom: 0; }
-
-label span,
+.panel-title,
+.editor-toolbar,
 .preview-toolbar {
   padding: 0.8rem 1rem;
   background: rgba(255, 255, 255, 0.06);
-  color: #dbe5f5;
+}
+
+.panel-title h2,
+.panel-title p,
+.editor-toolbar h2,
+.editor-toolbar p,
+.preview-toolbar h2,
+.preview-toolbar p {
+  margin: 0;
+}
+
+.panel-title p,
+.preview-toolbar p,
+#status {
+  color: #b9c2d3;
   font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 0.75rem;
+  max-height: 26vh;
+  overflow: auto;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f7fb;
+  box-shadow: none;
+  text-align: left;
+}
+
+.list-item.active,
+.list-item:hover {
+  background: rgba(110, 231, 255, 0.16);
+  color: #ffffff;
+}
+
+.list-item small {
+  color: #9fb0c8;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  color: #9fb0c8;
+}
+
+.editor-panel,
+.preview-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.editor-toolbar,
+.preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+#status {
+  color: #95f0b6;
 }
 
 textarea {
@@ -124,26 +194,8 @@ textarea {
   font: 0.95rem/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
-.preview-panel {
-  display: grid;
-  grid-template-rows: auto 1fr;
-}
-
-.preview-toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-}
-
-.preview-toolbar h2,
-.preview-toolbar p { margin: 0; }
-
-#status {
-  color: #95f0b6;
-  font-size: 0.78rem;
-  text-transform: none;
-  letter-spacing: normal;
+textarea:disabled {
+  color: #6b7280;
 }
 
 iframe {
@@ -153,13 +205,76 @@ iframe {
   background: white;
 }
 
-@media (max-width: 880px) {
-  .app-header,
-  .workspace { grid-template-columns: 1fr; }
+dialog {
+  width: min(28rem, calc(100% - 2rem));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  padding: 0;
+  background: #151a24;
+  color: #f5f7fb;
+  box-shadow: 0 1.25rem 4rem rgba(0, 0, 0, 0.45);
+}
 
-  .app-header { align-items: flex-start; flex-direction: column; }
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
 
-  .workspace { display: block; }
+form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
 
-  .editor-panel { margin-bottom: 1rem; }
+form label {
+  display: grid;
+  gap: 0.5rem;
+  color: #dbe5f5;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+  background: #0d1117;
+  color: #f5f7fb;
+  font: inherit;
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 1120px) {
+  .workspace {
+    grid-template-columns: minmax(14rem, 18rem) 1fr;
+  }
+
+  .preview-panel {
+    grid-column: 1 / -1;
+    min-height: 34rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .sidebar,
+  .editor-panel,
+  .preview-panel {
+    min-height: 24rem;
+    margin-bottom: 1rem;
+  }
 }
