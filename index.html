@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codebin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Local playground</p>
+        <h1>Codebin</h1>
+        <p class="tagline">Write HTML, CSS, and JavaScript, save it in your browser, and preview it instantly.</p>
+      </div>
+      <div class="actions">
+        <button id="saveButton" type="button">Save</button>
+        <button id="resetButton" class="secondary" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-panel" aria-label="Code editors">
+        <label>
+          <span>HTML</span>
+          <textarea id="htmlEditor" spellcheck="false" aria-label="HTML editor"></textarea>
+        </label>
+        <label>
+          <span>CSS</span>
+          <textarea id="cssEditor" spellcheck="false" aria-label="CSS editor"></textarea>
+        </label>
+        <label>
+          <span>JavaScript</span>
+          <textarea id="jsEditor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+        </label>
+      </section>
+
+      <section class="preview-panel" aria-label="Preview">
+        <div class="preview-toolbar">
+          <h2>Preview</h2>
+          <p id="status" role="status" aria-live="polite">Loaded</p>
+        </div>
+        <iframe id="preview" title="Code preview" sandbox="allow-scripts"></iframe>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
